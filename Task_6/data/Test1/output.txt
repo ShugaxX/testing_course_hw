@@ -1,0 +1,262 @@
+shuga@MacBook-Air-Ivan-2 Task_6 % docker stop quickpizza
+quickpizza
+shuga@MacBook-Air-Ivan-2 Task_6 % docker run --rm -d --name quickpizza -p 3333:3333 --cpus=0.5 --memory=512m ghcr.io/grafana/quickpizza-local:latest
+1c7c6b8d5b4e301d39be7b4230955e372d0d1081618d2375f288197a2e46fd3d
+shuga@MacBook-Air-Ivan-2 Task_6 % K6_WEB_DASHBOARD=true \
+K6_WEB_DASHBOARD_PERIOD=1s \
+K6_WEB_DASHBOARD_EXPORT=capacity_report.html \
+k6 run capacity_test.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: capacity_test.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 3 scenarios, 500 max VUs, 2m29s max duration (incl. graceful stop):
+              * quotes: Up to 240.00 iterations/s for 2m9s over 9 stages (maxVUs: 40-200, exec: readQuotes, gracefulStop: 20s)
+              * ratings: Up to 120.00 iterations/s for 2m9s over 9 stages (maxVUs: 30-120, exec: readRatings, gracefulStop: 20s)
+              * write: Up to 60.00 iterations/s for 2m9s over 9 stages (maxVUs: 40-180, exec: createAndRate, gracefulStop: 20s)
+
+INFO[0000] Scenario start: 2026-12-12T17:04:34.883Z      source=console
+WARN[0106] Insufficient VUs, reached 200 active VUs and cannot initialize more  executor=ramping-arrival-rate scenario=quotes
+WARN[0106] Insufficient VUs, reached 120 active VUs and cannot initialize more  executor=ramping-arrival-rate scenario=ratings
+WARN[0119] Request Failed                                error="Post \"http://localhost:3333/api/ratings\": request timeout"
+WARN[0119] Request Failed                                error="Post \"http://localhost:3333/api/ratings\": request timeout"
+WARN[0120] Request Failed                                error="Post \"http://localhost:3333/api/ratings\": request timeout"
+WARN[0121] Request Failed                                error="Get \"http://localhost:3333/api/ratings\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=92.40%
+
+      {phase:s1}
+      ✓ 'rate>0.99' rate=100.00%
+
+      {phase:s2}
+      ✓ 'rate>0.99' rate=100.00%
+
+      {phase:s3}
+      ✗ 'rate>0.99' rate=98.45%
+
+      {phase:s4}
+      ✓ 'rate>0.99' rate=99.62%
+
+      {phase:s5}
+      ✗ 'rate>0.99' rate=82.24%
+
+    dropped_iterations
+    ✗ 'count==0' count=3384
+
+    http_req_duration
+    ✗ 'p(95)<150' p(95)=2.45s
+    ✗ 'p(99)<300' p(99)=4.49s
+
+      {phase:s1,endpoint:pizza}
+      ✓ 'p(95)>=0' p(95)=124.23ms
+
+      {phase:s1,endpoint:quotes}
+      ✓ 'p(95)>=0' p(95)=11.69ms
+
+      {phase:s1,endpoint:read_ratings}
+      ✓ 'p(95)>=0' p(95)=10.95ms
+
+      {phase:s1,endpoint:write_rating}
+      ✓ 'p(95)>=0' p(95)=7.18ms
+
+      {phase:s1}
+      ✓ 'p(95)<150' p(95)=80.52ms
+      ✓ 'p(99)<300' p(99)=122ms
+
+      {phase:s2,endpoint:pizza}
+      ✓ 'p(95)>=0' p(95)=183.89ms
+
+      {phase:s2,endpoint:quotes}
+      ✓ 'p(95)>=0' p(95)=6.54ms
+
+      {phase:s2,endpoint:read_ratings}
+      ✓ 'p(95)>=0' p(95)=9.98ms
+
+      {phase:s2,endpoint:write_rating}
+      ✓ 'p(95)>=0' p(95)=4.79ms
+
+      {phase:s2}
+      ✓ 'p(95)<150' p(95)=82.08ms
+      ✓ 'p(99)<300' p(99)=146.67ms
+
+      {phase:s3,endpoint:pizza}
+      ✓ 'p(95)>=0' p(95)=2.55s
+
+      {phase:s3,endpoint:quotes}
+      ✓ 'p(95)>=0' p(95)=1.37s
+
+      {phase:s3,endpoint:read_ratings}
+      ✓ 'p(95)>=0' p(95)=1.44s
+
+      {phase:s3,endpoint:write_rating}
+      ✓ 'p(95)>=0' p(95)=6.68ms
+
+      {phase:s3}
+      ✗ 'p(95)<150' p(95)=1.46s
+      ✗ 'p(99)<300' p(99)=2.23s
+
+      {phase:s4,endpoint:pizza}
+      ✓ 'p(95)>=0' p(95)=1.39s
+
+      {phase:s4,endpoint:quotes}
+      ✓ 'p(95)>=0' p(95)=372.42ms
+
+      {phase:s4,endpoint:read_ratings}
+      ✓ 'p(95)>=0' p(95)=558.73ms
+
+      {phase:s4,endpoint:write_rating}
+      ✓ 'p(95)>=0' p(95)=123.35ms
+
+      {phase:s4}
+      ✗ 'p(95)<150' p(95)=560.67ms
+      ✗ 'p(99)<300' p(99)=1.36s
+
+      {phase:s5,endpoint:pizza}
+      ✓ 'p(95)>=0' p(95)=2.95s
+
+      {phase:s5,endpoint:quotes}
+      ✓ 'p(95)>=0' p(95)=2.88s
+
+      {phase:s5,endpoint:read_ratings}
+      ✓ 'p(95)>=0' p(95)=4.89s
+
+      {phase:s5,endpoint:write_rating}
+      ✓ 'p(95)>=0' p(95)=9.87s
+
+      {phase:s5}
+      ✗ 'p(95)<150' p(95)=3.44s
+      ✗ 'p(99)<300' p(99)=5.68s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=7.59%
+
+      {phase:s1}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {phase:s2}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {phase:s3}
+      ✗ 'rate<0.01' rate=1.54%
+
+      {phase:s4}
+      ✓ 'rate<0.01' rate=0.37%
+
+      {phase:s5}
+      ✗ 'rate<0.01' rate=17.75%
+
+    http_reqs{phase:s1}
+    ✓ 'count>=0' count=196
+
+    http_reqs{phase:s2}
+    ✓ 'count>=0' count=1000
+
+    http_reqs{phase:s3}
+    ✓ 'count>=0' count=2841
+
+    http_reqs{phase:s4}
+    ✓ 'count>=0' count=5929
+
+    http_reqs{phase:s5}
+    ✓ 'count>=0' count=7322
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 35988  274.226012/s
+    checks_succeeded...: 92.40% 33256 out of 35988
+    checks_failed......: 7.59%  2732 out of 35988
+
+    ✓ register: status 201
+    ✓ register: valid body
+    ✓ login: status 200
+    ✓ login: valid body
+    ✓ quotes: status 200
+    ✓ quotes: valid body
+    ✗ read_ratings: status 200
+      ↳  99% — ✓ 4346 / ✗ 1
+    ✗ read_ratings: valid body
+      ↳  99% — ✓ 4346 / ✗ 1
+    ✗ pizza: status 200
+      ↳  50% — ✓ 1390 / ✗ 1362
+    ✗ pizza: valid body
+      ↳  50% — ✓ 1390 / ✗ 1362
+    ✗ write_rating: status 201
+      ↳  99% — ✓ 1387 / ✗ 3
+    ✗ write_rating: valid body
+      ↳  99% — ✓ 1387 / ✗ 3
+
+    HTTP
+    http_req_duration......................: med=35.45ms  p(95)=2.45s    p(99)=4.49s    max=10s     
+      { expected_response:true }...........: med=12.86ms  p(95)=2.34s    p(99)=4.53s    max=9.99s   
+      { phase:s1,endpoint:pizza }..........: med=75.63ms  p(95)=124.23ms p(99)=227.21ms max=257.84ms
+      { phase:s1,endpoint:quotes }.........: med=4.34ms   p(95)=11.69ms  p(99)=14.26ms  max=31.6ms  
+      { phase:s1,endpoint:read_ratings }...: med=5.18ms   p(95)=10.95ms  p(99)=15.76ms  max=17.44ms 
+      { phase:s1,endpoint:write_rating }...: med=2.11ms   p(95)=7.18ms   p(99)=10.48ms  max=11.29ms 
+      { phase:s1 }.........................: med=4.67ms   p(95)=80.52ms  p(99)=122ms    max=257.84ms
+      { phase:s2,endpoint:pizza }..........: med=71.82ms  p(95)=183.89ms p(99)=325.35ms max=391.6ms 
+      { phase:s2,endpoint:quotes }.........: med=2.34ms   p(95)=6.54ms   p(99)=10.39ms  max=22.23ms 
+      { phase:s2,endpoint:read_ratings }...: med=3.7ms    p(95)=9.98ms   p(99)=12.1ms   max=25.99ms 
+      { phase:s2,endpoint:write_rating }...: med=2.18ms   p(95)=4.79ms   p(99)=8.16ms   max=18.12ms 
+      { phase:s2 }.........................: med=2.9ms    p(95)=82.08ms  p(99)=146.67ms max=391.6ms 
+      { phase:s3,endpoint:pizza }..........: med=76.38ms  p(95)=2.55s    p(99)=3.46s    max=3.81s   
+      { phase:s3,endpoint:quotes }.........: med=1.96ms   p(95)=1.37s    p(99)=1.96s    max=2.4s    
+      { phase:s3,endpoint:read_ratings }...: med=3.45ms   p(95)=1.44s    p(99)=2.04s    max=2.32s   
+      { phase:s3,endpoint:write_rating }...: med=1.82ms   p(95)=6.68ms   p(99)=18.43ms  max=1.6s    
+      { phase:s3 }.........................: med=2.81ms   p(95)=1.46s    p(99)=2.23s    max=3.81s   
+      { phase:s4,endpoint:pizza }..........: med=82.16ms  p(95)=1.39s    p(99)=2.36s    max=3.39s   
+      { phase:s4,endpoint:quotes }.........: med=1.22ms   p(95)=372.42ms p(99)=1.29s    max=1.53s   
+      { phase:s4,endpoint:read_ratings }...: med=2.2ms    p(95)=558.73ms p(99)=1.32s    max=1.67s   
+      { phase:s4,endpoint:write_rating }...: med=2.55ms   p(95)=123.35ms p(99)=401.52ms max=1.18s   
+      { phase:s4 }.........................: med=2.13ms   p(95)=560.67ms p(99)=1.36s    max=3.39s   
+      { phase:s5,endpoint:pizza }..........: med=1.28s    p(95)=2.95s    p(99)=3.71s    max=5.72s   
+      { phase:s5,endpoint:quotes }.........: med=687.91ms p(95)=2.88s    p(99)=5.39s    max=9.41s   
+      { phase:s5,endpoint:read_ratings }...: med=1.03s    p(95)=4.89s    p(99)=7.77s    max=9.99s   
+      { phase:s5,endpoint:write_rating }...: med=415.93ms p(95)=9.87s    p(99)=10s      max=10s     
+      { phase:s5 }.........................: med=1.01s    p(95)=3.44s    p(99)=5.68s    max=10s     
+    http_req_failed........................: 7.59%  1366 out of 17994
+      { phase:s1 }.........................: 0.00%  0 out of 196
+      { phase:s2 }.........................: 0.00%  0 out of 1000
+      { phase:s3 }.........................: 1.54%  44 out of 2841
+      { phase:s4 }.........................: 0.37%  22 out of 5929
+      { phase:s5 }.........................: 17.75% 1300 out of 7322
+    http_reqs..............................: 17994  137.113006/s
+      { phase:s1 }.........................: 196    1.493506/s
+      { phase:s2 }.........................: 1000   7.619929/s
+      { phase:s3 }.........................: 2841   21.648219/s
+      { phase:s4 }.........................: 5929   45.17856/s
+      { phase:s5 }.........................: 7322   55.793122/s
+
+    EXECUTION
+    dropped_iterations.....................: 3384   25.78584/s
+    iteration_duration.....................: med=59.81ms  p(95)=2.54s    p(99)=4.8s     max=12.53s  
+    iterations.............................: 16602  126.506065/s
+    vus....................................: 32     min=0             max=451
+    vus_max................................: 458    min=110           max=458
+
+    NETWORK
+    data_received..........................: 15 MB  115 kB/s
+    data_sent..............................: 2.7 MB 21 kB/s
+
+
+
+
+running (2m11.2s), 000/458 VUs, 16602 complete and 0 interrupted iterations
+quotes  ✓ [======================================] 000/200 VUs  2m9s  240.00 iters/s
+ratings ✓ [======================================] 000/120 VUs  2m9s  120.00 iters/s
+write   ✓ [======================================] 000/138 VUs  2m9s  60.00 iters/s
+ERRO[0131] thresholds on metrics 'checks, checks{phase:s3}, checks{phase:s5}, dropped_iterations, http_req_duration, http_req_duration{phase:s3}, http_req_duration{phase:s4}, http_req_duration{phase:s5}, http_req_failed, http_req_failed{phase:s3}, http_req_failed{phase:s5}' have been crossed 
+shuga@MacBook-Air-Ivan-2 Task_6 % 
